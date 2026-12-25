@@ -1,3 +1,4 @@
+import fileinput
 from collections import defaultdict
 from collections.abc import Sequence
 from contextlib import suppress
@@ -18,9 +19,7 @@ def main():
 
 
 def get_rooms() -> Rooms:
-    with open('day_12.txt') as f:
-        raw_rooms = list(map(str.strip, ''.join(f.readlines()).split('\n\n')))
-    # raw_rooms = list(map(str.strip, ''.join(fileinput.input()).split('\n\n')))
+    raw_rooms = list(map(str.strip, ''.join(fileinput.input()).split('\n\n')))
     rooms = {}
 
     for i in range(0, len(raw_rooms), 3):
